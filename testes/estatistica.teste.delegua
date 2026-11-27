@@ -1,0 +1,75 @@
+importar { grupo, teste, afirmar } de "testes"
+importar tudo como estatistica de "../fontes/estatistica.delegua"
+
+grupo("max e min", funcao() {
+    teste("maior e menor valor", funcao() {
+        afirmar.igual(9, estatistica.max([3, 9, 2]))
+        afirmar.igual(2, estatistica.min([3, 9, 2]))
+        afirmar.igual(-4, estatistica.min([-4, 0]))
+    })
+
+    teste("vetor vazio, como Math.max e Math.min", funcao() {
+        afirmar.igual(-1 / 0, estatistica.max([]))
+        afirmar.igual(1 / 0, estatistica.min([]))
+    })
+})
+
+grupo("media", funcao() {
+    teste("média aritmética", funcao() {
+        afirmar.igual(2.5, estatistica.media([1, 2, 3, 4]))
+        afirmar.igual(-1, estatistica.media([-1]))
+    })
+
+    teste("valida os argumentos", funcao() {
+        var mensagens = []
+        tente { estatistica.media() } pegue (erro) { mensagens.adicionar(erro.mensagem) }
+        tente { estatistica.media([1], [2]) } pegue (erro) { mensagens.adicionar(erro.mensagem) }
+        tente { estatistica.media(5) } pegue (erro) { mensagens.adicionar(erro.mensagem) }
+        tente { estatistica.media([]) } pegue (erro) { mensagens.adicionar(erro.mensagem) }
+        tente { estatistica.media([1, "dois"]) } pegue (erro) { mensagens.adicionar(erro.mensagem) }
+        afirmar.igual(5, mensagens.tamanho())
+        afirmar.igual("Você deve fornecer um parâmetro para a função.", mensagens[0])
+        afirmar.igual("A função recebe apenas um parâmetro.", mensagens[1])
+        afirmar.igual("Você deve fornecer um parâmetro do tipo vetor.", mensagens[2])
+        afirmar.igual("Vetor vazio. Você deve fornecer ao menos um valor ao vetor.", mensagens[3])
+        afirmar.igual("Você deve fornecer um vetor contendo apenas valores do tipo número.", mensagens[4])
+    })
+})
+
+grupo("ve e covar", funcao() {
+    teste("valor esperado com 4 casas, em texto", funcao() {
+        afirmar.igual("2.5000", estatistica.ve([1, 2, 3, 4]))
+        afirmar.igual("2.0000", estatistica.ve([[1, 2, 3]]))
+        afirmar.igual("2.0000", estatistica.ve([[1], [2], [3]]))
+    })
+
+    teste("covariância amostral", funcao() {
+        var covariancia = estatistica.covar([1, 2, 3, 4], [2, 4, 6, 8])
+        var diferenca = covariancia - 10 / 3
+        afirmar.verdadeiro(diferenca < 0.000000001 e diferenca > -0.000000001)
+    })
+})
+
+grupo("mediana e moda", funcao() {
+    teste("mediana de quantidade ímpar e par", funcao() {
+        afirmar.igual(3, estatistica.mediana([5, 1, 3]))
+        afirmar.igual(2.5, estatistica.mediana([4, 1, 3, 2]))
+        afirmar.igual(10, estatistica.mediana([100, 1, 10]))
+    })
+
+    teste("mediana ordena o próprio vetor", funcao() {
+        var valores = [3, 1, 2]
+        estatistica.mediana(valores)
+        afirmar.igual(1, valores[0])
+        afirmar.igual(3, valores[2])
+    })
+
+    teste("moda", funcao() {
+        var empate = estatistica.moda([3, 1, 2, 2, 3])
+        afirmar.igual(2, empate.tamanho())
+        afirmar.igual(2, empate[0])
+        afirmar.igual(3, empate[1])
+        afirmar.igual(5, estatistica.moda([5, 1, 5])[0])
+        afirmar.igual(0, estatistica.moda([1, 2, 3]).tamanho())
+    })
+})

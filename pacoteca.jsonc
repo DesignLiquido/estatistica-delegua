@@ -8,7 +8,17 @@
   "realizacoes": ["node", "llvm"],
   "pontoDeEntrada": "fontes/estatistica.delegua",
 
-  "dependencias": {},
+  "dependencias": {
+    "matematica": "^0.1.0"
+  },
 
-  "simbolos": []
+  "simbolos": [
+    { "tipo": "funcao", "nome": "max", "tipoRetorno": "número", "argumentos": [{ "nome": "vetor", "tipo": "vetor" }], "documentacao": "Maior valor (-Infinity se vazio)." },
+    { "tipo": "funcao", "nome": "min", "tipoRetorno": "número", "argumentos": [{ "nome": "vetor", "tipo": "vetor" }], "documentacao": "Menor valor (Infinity se vazio)." },
+    { "tipo": "funcao", "nome": "media", "tipoRetorno": "número", "argumentos": [{ "nome": "vetor", "tipo": "vetor" }], "documentacao": "Média aritmética de um vetor de números." },
+    { "tipo": "funcao", "nome": "ve", "tipoRetorno": "texto", "argumentos": [{ "nome": "vetor", "tipo": "vetor" }], "documentacao": "Valor esperado, em texto com 4 casas decimais." },
+    { "tipo": "funcao", "nome": "covar", "tipoRetorno": "número", "argumentos": [{ "nome": "vetor1", "tipo": "vetor" }, { "nome": "vetor2", "tipo": "vetor" }], "documentacao": "Covariância amostral." },
+    { "tipo": "funcao", "nome": "mediana", "tipoRetorno": "número", "argumentos": [{ "nome": "vetor", "tipo": "vetor" }], "documentacao": "Mediana (ordena o vetor no próprio lugar)." },
+    { "tipo": "funcao", "nome": "moda", "tipoRetorno": "vetor", "argumentos": [{ "nome": "vetor", "tipo": "vetor" }], "documentacao": "Valores mais frequentes, em ordem crescente; vazio se nenhum se repete." }
+  ]
 }
