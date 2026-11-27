@@ -1,0 +1,8 @@
+// Pacote `estatistica`: operações de estatística em português, escrito em Delégua.
+//
+// Ponto de entrada do pacote (veja pacoteca.jsonc). Uso:
+//
+//     importar tudo como estatistica de "estatistica"
+//
+// A interface segue a do pacote npm @designliquido/delegua-estatistica, usado pelo delegua-node,
+// para que o mesmo programa funcione em todas as realizações.
